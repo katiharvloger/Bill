@@ -8,10 +8,8 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Roboto+Condensed:wght@700&display=swap');
 
-        /* Wapas wahi pyara Grey background */
         body { background: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; font-family: 'Segoe UI', sans-serif; }
         
-        /* Input Panel Styling */
         .editor-panel { 
             background: white; padding: 20px; border-radius: 12px; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; 
@@ -21,15 +19,12 @@
         .input-group { display: flex; flex-direction: column; }
         .input-group label { font-size: 11px; color: #666; font-weight: bold; margin-bottom: 4px; }
         
-        /* Thoda sa input width fix kiya taaki mobile box ke bahar na jaye */
         input { padding: 8px; border: 1px solid #ddd; border-radius: 5px; font-size: 13px; outline: none; width: 100%; box-sizing: border-box; }
         input:focus { border-color: #00427a; }
 
-        /* Random Button Styling */
         .btn-random { background: #00427a; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 14px; transition: 0.2s; }
         .btn-random:hover { background: #002d54; }
 
-        /* Receipt Capture Area - Original Grey (Isme koi chher-char nahi) */
         #capture-area { background: #f0f2f5; padding: 40px; }
         
         .receipt {
@@ -38,7 +33,6 @@
             position: relative;
         }
 
-        /* Fixed Header Section */
         .header-box { border: 2.5px double #00427a; text-align: center; padding: 10px; margin-bottom: 15px; }
         .header-box h1 { margin: 0; font-family: 'Roboto Condensed', sans-serif; font-size: 26px; text-transform: uppercase; }
         .header-box .slogan { margin: 2px 0 5px; font-weight: bold; font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; color: #00427a; }
@@ -48,8 +42,6 @@
         .handwritten { font-family: 'Architects Daughter', cursive; color: #1e3a8a; font-size: 16px; border-bottom: 1px solid rgba(0,66,122,0.3); padding: 0 5px; }
 
         .student-details { font-size: 13px; line-height: 2.2; font-weight: bold; margin-bottom: 15px; }
-        
-        /* Stop text from wrapping to next line */
         .no-wrap { white-space: nowrap; margin-bottom: 5px; }
 
         .fee-table { width: 100%; border-collapse: collapse; border: 2px solid #00427a; margin-bottom: 15px; }
@@ -69,10 +61,9 @@
         }
         .btn-download:hover { background: #1d4ed8; }
 
-        /* 🔥 SIRF USER PANEL KO MOBILE FRIENDLY BANANE KE LIYE 🔥 */
         @media (max-width: 600px) {
             .editor-panel {
-                grid-template-columns: 1fr; /* Mobile mein form ek line me aayega */
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -85,42 +76,42 @@
         <div class="input-group">
             <label>Bill No. (Auto/Random)</label>
             <div style="display: flex; gap: 5px;">
-                <input type="text" id="inBill" style="flex: 1;" oninput="update()">
+                <input type="text" id="inBill" style="flex: 1;" oninput="update()" onchange="update()">
                 <button type="button" class="btn-random" onclick="randomBillNo()" title="Generate Random Bill No">🎲</button>
             </div>
         </div>
         <div class="input-group">
             <label>Date</label>
-            <input type="date" id="inDate" oninput="update()">
+            <input type="date" id="inDate" oninput="update()" onchange="update()">
         </div>
         <div class="input-group">
             <label>Student Name</label>
-            <input type="text" id="inName" value="" placeholder="Enter Name" oninput="update()">
+            <input type="text" id="inName" value="" placeholder="Enter Name" oninput="update()" onchange="update()">
         </div>
         <div class="input-group">
             <label>Class</label>
-            <input type="text" id="inClass" value="" placeholder="Enter Class" oninput="update()">
+            <input type="text" id="inClass" value="" placeholder="Enter Class" oninput="update()" onchange="update()">
         </div>
         <div class="input-group" style="grid-column: 1 / -1;">
             <label>Month</label>
-            <input type="text" id="inMonth" value="" placeholder="e.g. March" oninput="update()">
+            <input type="text" id="inMonth" value="" placeholder="e.g. March" oninput="update()" onchange="update()">
         </div>
         
         <div class="input-group">
             <label>Tuition Fee (₹)</label>
-            <input type="number" id="inFee" value="" placeholder="0" oninput="update()">
+            <input type="number" id="inFee" value="" placeholder="0" oninput="update()" onchange="update()">
         </div>
         <div class="input-group">
             <label>Admission Fee (₹)</label>
-            <input type="number" id="inAdmission" value="" placeholder="0" oninput="update()">
+            <input type="number" id="inAdmission" value="" placeholder="0" oninput="update()" onchange="update()">
         </div>
         <div class="input-group">
             <label>Extra Amount (₹)</label>
-            <input type="number" id="inExtra" value="" placeholder="0" oninput="update()">
+            <input type="number" id="inExtra" value="" placeholder="0" oninput="update()" onchange="update()">
         </div>
         <div class="input-group">
             <label>Arrear (₹)</label>
-            <input type="number" id="inArrear" value="" placeholder="0" oninput="update()">
+            <input type="number" id="inArrear" value="" placeholder="0" oninput="update()" onchange="update()">
         </div>
         
         <button class="btn-download" onclick="download()">Download Receipt Image</button>
@@ -180,17 +171,15 @@
         }
 
         function randomBillNo() {
-            // 3-digit random number (100 to 999)
             let rnd = Math.floor(Math.random() * 900) + 100;
             document.getElementById('inBill').value = rnd;
+            update(); // <--- YEH LINE MISSING THI! Ab lag gayi hai.
         }
 
         function update() {
-            // Text Details
             document.getElementById('outBill').innerText = document.getElementById('inBill').value || " ";
             document.getElementById('outName').innerText = document.getElementById('inName').value || " ";
             
-            // Date formatting logic (YYYY-MM-DD ko DD/MM/YY banata hai)
             let dateVal = document.getElementById('inDate').value;
             if(dateVal) {
                 let parts = dateVal.split('-');
@@ -202,12 +191,10 @@
 
             document.getElementById('outClass').innerText = document.getElementById('inClass').value || " ";
             
-            // Month Logic (Saves to Memory)
             let monthVal = document.getElementById('inMonth').value;
             document.getElementById('outMonth').innerText = monthVal || " ";
-            localStorage.setItem('superior_saved_month', monthVal); // Yaad rakhne ke liye save
+            localStorage.setItem('superior_saved_month', monthVal); 
             
-            // Amount Calculation
             let fee = parseFloat(document.getElementById('inFee').value) || 0;
             let admission = parseFloat(document.getElementById('inAdmission').value) || 0;
             let extra = parseFloat(document.getElementById('inExtra').value) || 0;
@@ -218,29 +205,24 @@
             document.getElementById('outExtra').innerText = formatVal(extra);
             document.getElementById('outArrear').innerText = formatVal(arrear);
             
-            // Total Auto Update
             let total = fee + admission + extra + arrear;
             document.getElementById('outTotal').innerText = total > 0 ? total.toLocaleString('en-IN') : "0";
         }
 
-        // Jab page load hoga tab ye chalega
         window.onload = function() {
             randomBillNo();
 
-            // Aaj ki date automatic set karne ka code
             let today = new Date();
             let dd = String(today.getDate()).padStart(2, '0');
             let mm = String(today.getMonth() + 1).padStart(2, '0'); 
             let yyyy = today.getFullYear();
             document.getElementById('inDate').value = yyyy + '-' + mm + '-' + dd;
 
-            // Purana saved Month wapas form me daalne ka code
             let savedMonth = localStorage.getItem('superior_saved_month');
             if(savedMonth) {
                 document.getElementById('inMonth').value = savedMonth;
             }
 
-            // Ek baar update function chala do taaki bill me ye sab dikhne lage
             update();
         };
 
