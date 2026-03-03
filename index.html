@@ -173,7 +173,7 @@
         function randomBillNo() {
             let rnd = Math.floor(Math.random() * 900) + 100;
             document.getElementById('inBill').value = rnd;
-            update(); // <--- YEH LINE MISSING THI! Ab lag gayi hai.
+            update();
         }
 
         function update() {
@@ -227,12 +227,32 @@
         };
 
         function download() {
+            // File Name Generate karne ka Naya Smart Logic
+            let sName = document.getElementById('inName').value.trim();
+            let sClass = document.getElementById('inClass').value.trim();
+            let sMonth = document.getElementById('inMonth').value.trim();
+            
+            // Agar fields khali hain toh default name rakho, warna teeno ko milao
+            let customFileName = "Bill";
+            
+            let parts = [];
+            if(sName) parts.push(sName.replace(/\s+/g, '_')); // spaces ko _ banata hai
+            if(sClass) parts.push(sClass.replace(/\s+/g, '_'));
+            if(sMonth) parts.push(sMonth.replace(/\s+/g, '_'));
+            
+            if(parts.length > 0) {
+                customFileName = parts.join('_');
+            } else {
+                // Agar sab khali hai toh bill number use hoga
+                customFileName = "Superior_Classes_Bill_" + document.getElementById('inBill').value;
+            }
+
             html2canvas(document.querySelector("#capture-area"), {
                 scale: 3,
                 backgroundColor: "#f0f2f5" 
             }).then(canvas => {
                 const link = document.createElement('a');
-                link.download = 'Superior_Classes_Bill_' + document.getElementById('inBill').value + '.png';
+                link.download = customFileName + '.png'; // Custom naam yahan set ho gaya
                 link.href = canvas.toDataURL();
                 link.click();
             });
